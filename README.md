@@ -19,3 +19,12 @@ Para habilitar Pages: en el repositorio, abre **Settings → Pages** y seleccion
 ## Uso local
 
 Abre `index.html` en un navegador moderno con conexión segura para usar las funciones de cifrado. Para el móvil, abre la dirección de GitHub Pages.
+
+## Instalar como aplicación en el móvil
+
+La página funciona como PWA en GitHub Pages y puede abrirse sin la barra de dirección desde el icono de inicio.
+
+- **iPhone/iPad:** abre la página en Safari, toca Compartir y elige **Añadir a pantalla de inicio**.
+- **Android:** abre la página en Chrome, toca el menú ⋮ y elige **Instalar aplicación** o **Añadir a pantalla de inicio**.
+- La primera apertura necesita conexión para descargar la aplicación. Después, el service worker conserva la página y los iconos para poder abrirla sin conexión; las actualizaciones se descargan al volver a conectarse.
+
