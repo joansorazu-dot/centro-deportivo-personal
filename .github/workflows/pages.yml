@@ -5,6 +5,9 @@ on:
     branches: [main]
     paths:
       - "index.html"
+      - "manifest.json"
+      - "sw.js"
+      - "icons/**"
       - ".github/workflows/pages.yml"
   workflow_dispatch:
 
@@ -31,3 +34,4 @@ jobs:
           path: .
       - id: deployment
         uses: actions/deploy-pages@v4
+
