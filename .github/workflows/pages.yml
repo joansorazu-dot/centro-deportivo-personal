@@ -5,6 +5,8 @@ on:
     branches: [main]
     paths:
       - "index.html"
+      - "firebase-config.js"
+      - "SYNC_SETUP.md"
       - "manifest.json"
       - "sw.js"
       - "icons/**"
@@ -34,4 +36,3 @@ jobs:
           path: .
       - id: deployment
         uses: actions/deploy-pages@v4
-
