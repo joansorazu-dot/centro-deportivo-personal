@@ -1,29 +1,37 @@
-# Sincronización cifrada entre dispositivos
+# Sincronización cifrada entre ordenador y móvil
 
-La app guarda sus datos localmente cifrados con AES-GCM. Al activar sincronización, solo sube el paquete cifrado. La contraseña local de cifrado no se envía a Firebase. Para abrir la copia en otro dispositivo se necesita la misma contraseña de la app.
+La sincronización ya está configurada en Firebase y conectada con la app de GitHub Pages.
+
+## Estado actual
+
+- Proyecto de Firebase: `centro-deportivo-joan`.
+- Autenticación por correo y contraseña habilitada.
+- Dominio autorizado: `joansorazu-dot.github.io`.
+- Cloud Firestore creado en Madrid (`europe-southwest1`), en modo privado.
+- Reglas publicadas: cada cuenta solo puede leer y actualizar su propia copia; no puede borrar copias desde la app.
+- La web publicada carga la configuración pública de Firebase desde `firebase-config.js`.
+- Gemini, Google Analytics, facturación y copias programadas de pago no se han activado.
+- Aún no se ha creado una cuenta de sincronización ni subido una copia. Tus datos locales siguen en el navegador hasta que actives la sincronización.
+
+## Activarla por primera vez
+
+1. Abre [Mi centro deportivo](https://joansorazu-dot.github.io/centro-deportivo-personal/) y desbloquéala con tu contraseña actual.
+2. Entra en **Perfil → Sincronización**.
+3. Pulsa **Crear cuenta** y registra un correo y una contraseña para Firebase.
+4. La app subirá una copia cifrada de sus datos locales. Si Firebase ya tiene una copia, la app te pedirá que elijas cuál conservar antes de resolver el conflicto.
+
+La contraseña de la cuenta Firebase y la contraseña de cifrado de la app son dos cosas distintas. Para sincronizar, inicia sesión con la misma cuenta Firebase en ambos dispositivos y desbloquea la app con la misma contraseña de cifrado.
+
+## En el móvil
+
+Abre la misma dirección desde Safari en iPhone o Chrome en Android. Puedes añadirla a la pantalla de inicio si quieres. Inicia sesión con la cuenta Firebase que creaste y usa la contraseña de cifrado habitual. Los cambios se sincronizan automáticamente cuando hay conexión; sin red, la app conserva los cambios localmente y lo intenta más tarde.
+
+## Privacidad y recuperación
+
+La app cifra el contenido en el dispositivo con AES-GCM antes de enviarlo. Firebase recibe solo ese paquete cifrado, nunca la contraseña de cifrado ni los datos legibles. Las reglas limitan cada copia al usuario autenticado que le corresponde, aceptan únicamente el paquete y su fecha, limitan el tamaño y bloquean el borrado.
+
+Si una copia local y otra remota difieren, la app muestra opciones para resolverlo y conserva una copia local de recuperación antes de aplicar datos remotos. Mantén también una exportación cifrada independiente. Si olvidas la contraseña de cifrado, Firebase no puede recuperar ni descifrar tus datos.
 
 ## Coste
 
-Usa Firebase Authentication y Cloud Firestore en el plan Spark. No añadas un método de pago ni cambies a Blaze. La cuota gratuita actual de Firestore es suficiente para una cuenta personal; si se rebasa, el acceso se detiene hasta el siguiente ciclo, sin facturación automática. Firebase Auth puede conservar la sesión en cada dispositivo.
-
-## Configuración única
-
-1. En Firebase Console, crea un proyecto nuevo y registra una aplicación web. No hace falta activar Analytics.
-2. En **Authentication → Sign-in method**, activa **Correo electrónico/contraseña**.
-3. En **Authentication → Settings → Authorized domains**, añade `joansorazu-dot.github.io`.
-4. En **Firestore Database**, crea una base de datos en modo producción. Para España, elige una región europea disponible como `europe-west1`.
-5. En **Firestore → Rules**, pega el contenido de `firestore.rules` y publícalo.
-6. En **Project settings → General → Your apps → Web app**, copia `apiKey`, `authDomain`, `projectId` y `appId` a `firebase-config.js` en la rama `main` del repositorio. Estos valores son configuración pública de Firebase; no pongas contraseñas ni claves privadas en ese archivo.
-7. Guarda el cambio y espera a que GitHub Pages actualice la app. En **Perfil → Sincronización**, crea una cuenta con correo y contraseña de Firebase. El inicio de sesión se recuerda en el dispositivo.
-
-## Primer dispositivo y dispositivos nuevos
-
-Al crear una cuenta, si aún no existe copia remota, la app subirá la copia cifrada de ese dispositivo. En el siguiente dispositivo, desbloquea la app con la misma contraseña de cifrado y conéctate a la misma cuenta. Si detecta una copia local distinta y una copia de nube, te deja elegir cuál conservar; no sobrescribe cambios silenciosamente.
-
-Los cambios se sincronizan automáticamente mientras haya conexión. Si no hay red, se guardan localmente y la app vuelve a intentar después. La copia de seguridad cifrada existente sigue disponible como respaldo independiente.
-
-## Importante
-
-- Si olvidas la contraseña local de cifrado, Firebase no puede recuperar ni descifrar la copia.
-- Mantén exportada una copia cifrada independiente.
-- No publiques nunca la contraseña de Firebase, una clave privada ni credenciales de administrador.
+El proyecto está en el plan gratuito Spark y no tiene método de pago configurado. No cambies al plan Blaze. Firebase aplica límites gratuitos al uso; la sincronización personal está pensada para mantenerse dentro de ellos.
