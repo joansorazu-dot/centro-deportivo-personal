@@ -93,7 +93,7 @@
       if(action==="sync"){const local=currentEncryptedBox();if(local)await writeCloudBox(local,false);return}
       if(action==="keep-local"){const local=currentEncryptedBox();if(local)await writeCloudBox(local,true);return}
       if(action==="use-cloud"&&cloudConflictBox){await applyCloudBox(cloudConflictBox);return}
-      if(action==="restore-local"){const backup=localStorage.getItem(SYNC_BACKUP);if(backup){const ok=confirm("Esto recuperará la copia cifrada local anterior y la sincronizará. ¿Continuar?");if(!ok)return;await applyCloudBox(backup);localStorage.removeItem(SYNC_BACKUP);renderCloudControls()}return}
+      if(action==="restore-local"){const backup=localStorage.getItem(SYNC_BACKUP);if(backup){const ok=confirm("Esto recuperará la copia cifrada local anterior y la sincronizará. ¿Continuar?");if(!ok)return;const opened=await decryptCloudBox(backup);if(!opened)return;data=opened.data;key=opened.key;localStorage.setItem(STORE,backup);await writeCloudBox(backup,true);localStorage.removeItem(SYNC_BACKUP);render();renderCloudControls()}return}
     }catch(e){setCloudStatus("No se pudo completar la sincronización: "+e.message);renderCloudControls()}}
     async function initializeCloud(){if(!firebaseConfigured()){renderCloudControls();return}try{await firebaseServices()}catch(e){setCloudStatus("Firebase no está disponible ahora. Tus datos locales siguen a salvo.")}}
     async function derive(password,salt){const material=await crypto.subtle.importKey("raw",enc.encode(password),"PBKDF2",false,["deriveKey"]);return crypto.subtle.deriveKey({name:"PBKDF2",salt,iterations:310000,hash:"SHA-256"},material,{name:"AES-GCM",length:256},false,["encrypt","decrypt"])}
