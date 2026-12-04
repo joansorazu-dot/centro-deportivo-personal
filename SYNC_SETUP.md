@@ -35,3 +35,6 @@ Si una copia local y otra remota difieren, la app muestra opciones para resolver
 ## Coste
 
 El proyecto está en el plan gratuito Spark y no tiene método de pago configurado. No cambies al plan Blaze. Firebase aplica límites gratuitos al uso; la sincronización personal está pensada para mantenerse dentro de ellos.
+## Sincronización de las flashcards de inglés
+
+La web de inglés usa el mismo proyecto Firebase, la misma cuenta de correo y contraseña de sincronización, y una colección privada independiente (`flashcardProgressV1`). En la sección **Sincronizar progreso** de la web de inglés, conecta esa cuenta y usa la misma contraseña de cifrado. El progreso se cifra en el navegador antes de guardarse. Si el primer dispositivo tiene una copia distinta de la nube, la página te deja elegir cuál conservar.
