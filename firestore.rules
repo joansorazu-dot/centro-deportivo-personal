@@ -11,5 +11,15 @@ service cloud.firestore {
         && request.resource.data.updatedAt is timestamp;
       allow delete: if false;
     }
+    match /flashcardProgressV1/{userId} {
+      allow read: if request.auth != null && request.auth.uid == userId;
+      allow create, update: if request.auth != null
+        && request.auth.uid == userId
+        && request.resource.data.keys().hasOnly(['box', 'updatedAt'])
+        && request.resource.data.box is string
+        && request.resource.data.box.size() < 900000
+        && request.resource.data.updatedAt is timestamp;
+      allow delete: if false;
+    }
   }
 }
