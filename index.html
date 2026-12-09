@@ -635,9 +635,9 @@ $("#coachText").textContent=advice;const whyEl=$("#coachReason");if(whyEl)whyEl.
       const title=$("#t3tRaceTitle");if(title)title.textContent=race?.name||"T3T · Tolosaldeko 3 Tontorrak";
       const meta=$("#t3tRaceMeta");if(meta)meta.textContent=fmt(date)+(race?.location?" · "+race.location:" · Tolosa")+(days>=0?" · "+days+" días":"")+" · objetivo A";
       const distance=$("#t3tDistance");if(distance)distance.textContent=route.distance.toFixed(1).replace(".",",");
-      drawT3TProfile(route,direction,threshold);
-      const caption=$("#t3tProfileCaption");if(caption)caption.textContent="Recorrido horario "+route.distance+" km · +2.878 m oficiales · edición 2026 como referencia provisional para 2027. La curva es una reconstrucción visual: cotas intermedias y desnivel por bloque son aproximados, no un GPX.";
       const profile=data.profile||{},threshold=+profile.threshold||180,maxHr=+profile.maxHr||201,restHr=+profile.restHr||53,lower=(pct)=>Math.round(threshold*pct[0]),upper=(pct)=>Math.round(threshold*pct[1]);
+      try{drawT3TProfile(route,direction,threshold)}catch(error){const host=$("#t3tProfileChart"),card=$("#t3tHoverCard");if(host)host.innerHTML="<div class=\"notice\">No se pudo dibujar el perfil. Recarga la página para volver a intentarlo.</div>";if(card)card.textContent="";console.error("T3T profile render:",error)}
+      const caption=$("#t3tProfileCaption");if(caption)caption.textContent="Recorrido horario "+route.distance+" km · +2.878 m oficiales · edición 2026 como referencia provisional para 2027. La curva es una reconstrucción visual: cotas intermedias y desnivel por bloque son aproximados, no un GPX.";
       const segments=[
         {range:direction==="clockwise"?"0–10 km · Ernio":"0–6,3 km · Erroizpe/Larte",terrain:"Primer bloque de subida. Salida contenida; camina con decisión las rampas y corre solo lo cómodo.",rpe:"5–6",hr:lower([.82,.82])+"–"+upper([.82,.88])},
         {range:direction==="clockwise"?"10–22 km · Zelatun → Irura":"6,3–21,6 km · Elduaien → Irura",terrain:"Bajadas y terreno corrible. Controla la frenada; deja que el ritmo aparezca sin perseguir el reloj.",rpe:"4–5",hr:Math.round(threshold*.80)+"–"+Math.round(threshold*.87)},
