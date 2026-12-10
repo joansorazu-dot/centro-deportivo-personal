@@ -397,6 +397,37 @@ body{background-color:var(--bg);background-image:linear-gradient(90deg,rgba(169,
 .t3t-aid-strategy details p{font-size:11px;line-height:1.5;color:var(--muted);max-width:900px}
 @media(max-width:800px){.aid-segment-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.aid-plan-card{grid-template-columns:1fr;padding:13px}.aid-plan-card>.aid-plan-km,.aid-plan-card>h4{grid-column:1;grid-row:auto}.aid-plan-card>h4{margin:5px 0}.aid-segment-metrics>span{min-height:52px}}
+
+/* Consistent content-first layout across every section */
+.view:not(#view-home){min-width:0}
+.view:not(#view-home) .card{min-width:0;min-height:0;justify-content:flex-start}
+.view:not(#view-home) .grid{align-content:start;align-items:start}
+.view:not(#view-home) .grid>.card{align-self:start}
+.view:not(#view-home) .heading{align-items:flex-end;gap:14px}
+.view:not(#view-home) .heading>div{min-width:0}
+.view:not(#view-home) .card h2{line-height:1.2;letter-spacing:-.02em}
+.view:not(#view-home) .card p{max-width:76ch;line-height:1.55}
+.view:not(#view-home) .small,.view:not(#view-home) .notice{line-height:1.5}
+#view-home>.card{min-width:0;min-height:0;justify-content:flex-start}
+#view-home>.home-week-card,#view-home>.habit-routine-card{align-self:stretch}
+#view-home>.grid.cols2>.card{align-self:stretch}
+#view-training>.grid.cols2,#view-races>.grid.cols2{grid-template-columns:minmax(0,1fr);align-items:start}
+#view-training>.grid.cols2>.card,#view-races>.grid.cols2>.card{width:100%;align-self:start}
+#view-strength .strength-console{grid-template-columns:minmax(0,1fr);align-items:start}
+#view-strength .strength-console>.card{width:100%;align-self:start}
+.strength-map-card #strengthOverview{grid-template-columns:repeat(3,minmax(0,1fr));align-items:start}
+.lift-card{height:100%}
+.calendar-console{grid-template-columns:minmax(0,1fr);align-items:start}
+.calendar-console>.card{width:100%;align-self:start}
+.calendar-agenda #agendaList{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.calendar-agenda #agendaList>*{min-width:0}
+#view-profile .profile-layout{align-items:start}
+#view-profile .profile-pane,#view-profile .profile-sync{align-self:start}
+#view-races #raceList{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#view-races #raceList>*{min-width:0}
+#view-stats>.card,.strategy-race-panel .strategy-card{align-self:start}
+@media(max-width:900px){.strength-map-card #strengthOverview{grid-template-columns:repeat(2,minmax(0,1fr))}#view-races #raceList,.calendar-agenda #agendaList{grid-template-columns:1fr}}
+@media(max-width:600px){.view:not(#view-home) .heading{align-items:flex-start}.strength-map-card #strengthOverview{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -427,7 +458,7 @@ body{background-color:var(--bg);background-image:linear-gradient(90deg,rgba(169,
                 <div class="field"><label>FC máxima Irene (ppm)</label><input name="partnerMaxHr" type="number" min="120" max="230" step="1" placeholder="202"></div><div class="field"><label>Umbral Irene (ppm, si lo conoce)</label><input name="partnerThreshold" type="number" min="100" max="220" step="1" placeholder="Sin medir"></div><div class="field full"><label>¿De dónde sale ese ritmo?</label><select name="paceBasis"><option value="average">Ritmo medio actual</option><option value="poststation">Repetible después de una estación</option><option value="fresh">Kilómetro fresco, sin fatiga</option><option value="estimate">Estimación inicial</option></select></div>
                 <div class="field full"><label>Participación mínima por persona en cada estación: <b id="partnerFloorValue">35%</b></label><input name="partnerFloor" id="partnerFloor" type="range" min="25" max="45" step="5" value="35" class="strategy-range"><span class="small">Así el reparto no deja a tu pareja mirando. Puedes cambiarlo cuando queráis.</span></div>
               </div>
-              <div style="margin-top:17px"><div class="strategy-card-head"><div><div class="strategy-overline">02 · RELEVOS YOU GO / I GO</div><h2>Reparto de las ocho estaciones</h2></div><span class="strategy-chip">editable</span></div><p class="strategy-note">Punto de partida: Joan asume algo más de trabajo de fuerza; la pareja conserva una parte real en cada estación. Los ensayos de ambos permitirán afinarlo.</p><div id="strategyStations" class="strategy-station-grid"></div></div>
+              <div style="margin-top:17px"><div class="strategy-card-head"><div><div class="strategy-overline">02 · RELEVOS POR TURNOS</div><h2>Reparto de las ocho estaciones</h2></div><span class="strategy-chip">editable</span></div><p class="strategy-note">Punto de partida: Joan asume algo más de trabajo de fuerza; la pareja conserva una parte real en cada estación. Los ensayos de ambos permitirán afinarlo.</p><div id="strategyStations" class="strategy-station-grid"></div></div>
               <div class="form-actions strategy-save"><button class="btn primary">Guardar estrategia</button><button type="button" class="btn" id="applyStrategySuggestions">Aplicar reparto según ensayos</button></div>
             </form>
           </article>
