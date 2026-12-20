@@ -272,3 +272,13 @@ El laboratorio calcula hallazgos al guardar cambios en el historial. Inicio mues
 - **Ensayo de carrera:** vincula alimentación, líquido y material a la competición desde la actividad completada.
 
 Los tiempos y pulsaciones de tramo introducidos en una actividad alimentan también la estrategia HYROX. Los registros siguen siendo manuales cuando no existe una fuente automática conectada. La planificación recibe avisos de esfuerzo reciente para orientar el check-in. Los datos incompletos no producen conclusiones de rendimiento.
+
+## 11. Revisión de conexiones y navegación
+
+- La navegación actualiza todos los botones de escritorio y móvil antes de dibujar cada apartado.
+- Una actividad admite varias estaciones y mediciones de pulso. Se editan desde **Entrenamiento → Editar datos reales → Datos opcionales**. Las mediciones se muestran en Laboratorio y Sala de estrategia.
+- Los registros manuales idénticos a los vinculados se muestran una sola vez. Las transiciones se comparan por atleta, estación y contexto; las sugerencias de reparto requieren igual cantidad, RPE parecido y ensayos próximos en el tiempo.
+- Los ensayos de carrera se muestran en su ficha de estrategia, incluida T3T. El perfil interactivo utiliza el mismo cálculo de desnivel estimado que las fichas de tramo.
+- La fuerza compara la mejor serie estimada por fecha, incluyendo el peso corporal del perfil en movimientos con peso corporal. Las estimaciones siguen dependiendo de la técnica y del número de repeticiones.
+- La fecha local se actualiza al volver a la app o cambiar de día. Los guardados cifrados se procesan en orden para reducir sobrescrituras cuando se guardan cambios seguidos.
+- Los kilómetros previstos usan la distancia guardada. Las sesiones realizadas sin distancia real siguen usando la previsión, indicada en el seguimiento semanal.
