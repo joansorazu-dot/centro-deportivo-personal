@@ -260,3 +260,15 @@ El código de la web alojado en GitHub Pages es el mismo para todos; los datos p
 7. **Consejo ≠ acción:** mostrar alternativas no cambia una sesión hasta que Joan la elige.
 8. **La salud prevalece sobre el tiempo:** enfermedad o dolor importante no debe ofrecer una versión intensa por tener pocos minutos.
 9. **Refrescar todas las vistas tras guardar:** cambios de una sesión deben redibujar Inicio, Entrenamiento, Calendario y Estadísticas que usen ese dato.
+
+## 10. Laboratorio deportivo
+
+El laboratorio calcula hallazgos al guardar cambios en el historial. Inicio muestra un hallazgo y la sala de estrategia muestra los relacionados con HYROX.
+
+- **Limitaciones:** compara transiciones de la misma estación y contexto. Los datos pueden introducirse en la actividad realizada o en el laboratorio.
+- **Evolución:** compara ritmo y pulso de sesiones con recorrido, condiciones y distancia similares. La señal es orientativa.
+- **Experimentos:** sigue automáticamente las medidas registradas en las sesiones del tipo elegido desde la fecha indicada.
+- **Simulación:** calcula el efecto estimado de mover, quitar o acortar una sesión. El usuario decide cualquier cambio en el plan.
+- **Ensayo de carrera:** vincula alimentación, líquido y material a la competición desde la actividad completada.
+
+Los tiempos y pulsaciones de tramo introducidos en una actividad alimentan también la estrategia HYROX. Los registros siguen siendo manuales cuando no existe una fuente automática conectada. La planificación recibe avisos de esfuerzo reciente para orientar el check-in. Los datos incompletos no producen conclusiones de rendimiento.
