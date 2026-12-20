@@ -282,3 +282,7 @@ Los tiempos y pulsaciones de tramo introducidos en una actividad alimentan tambi
 - La fuerza compara la mejor serie estimada por fecha, incluyendo el peso corporal del perfil en movimientos con peso corporal. Las estimaciones siguen dependiendo de la técnica y del número de repeticiones.
 - La fecha local se actualiza al volver a la app o cambiar de día. Los guardados cifrados se procesan en orden para reducir sobrescrituras cuando se guardan cambios seguidos.
 - Los kilómetros previstos usan la distancia guardada. Las sesiones realizadas sin distancia real siguen usando la previsión, indicada en el seguimiento semanal.
+
+## Inicio y Progreso
+
+Inicio resume la próxima competición, los kilómetros semanales, la constancia, la sesión de hoy y la recomendación del entrenador. El check-in y las alternativas se despliegan dentro del entrenador. Progreso conserva el radar semanal, el cierre, los hábitos y la biblioteca de consejos. El Laboratorio mantiene los hallazgos completos. Todas las vistas leen el mismo objeto de datos.
